@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-dns-tech-trust-signals",
+  "title": "Company DNS, Email-Auth & Tech-Stack Signals (Zero-PII)",
+  "description": "Fast, zero-browser company intelligence API extracting MX/SPF/DMARC cold-email deliverability, Proofpoint/Mimecast gateways, 75+ DNS TXT/SPF SaaS verifications, and Trust Center CNAME signals (Vanta, Drata, SafeBase) with Zero-PII & Zero-Charge Protection.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

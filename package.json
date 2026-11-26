@@ -1,0 +1,38 @@
+{
+  "name": "domain-dns-tech-trust-signals",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Company DNS, Email-Auth & Tech-Stack Signals (Zero-PII) — Fast 0-Browser Apify Actor extracting MX/SPF/DMARC cold-email deliverability, enterprise email gateways, 75+ DNS TXT/SPF SaaS verifications, and Trust Center CNAME signals with Zero-Charge Protection.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/e2e.test.js",
+    "canary": "node test/e2e.test.js --canary"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "apify",
+    "dns",
+    "tech-stack",
+    "builtwith-alternative",
+    "cold-email",
+    "email-deliverability",
+    "dmarc",
+    "spf",
+    "mx-lookup",
+    "trust-center",
+    "vanta",
+    "drata",
+    "safebase",
+    "clay-enrichment",
+    "revops",
+    "b2b-signals",
+    "zero-pii"
+  ],
+  "license": "MIT"
+}

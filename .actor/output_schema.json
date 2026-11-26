@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Company DNS, Email-Auth & Tech-Stack Signals Output",
+  "description": "Normalized Zero-PII company DNS posture, cold-email gateway & deliverability diagnostics, Trust Center / Statuspage infrastructure, and verified B2B SaaS tech stack stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Company DNS & Tech-Stack Signals Dataset",
+      "description": "Structured dataset containing one normalized Zero-PII JSON record per input domain with email provider, gateway risk, SPF/DMARC score, Trust Center platform, CDN/WAF, and detected SaaS stack.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

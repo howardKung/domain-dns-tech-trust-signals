@@ -1,0 +1,44 @@
+{
+  "title": "Company DNS, Email-Auth & Tech-Stack Signals Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Target Domains or Website URLs",
+      "type": "array",
+      "description": "List of company domains or URLs (e.g. 'stripe.com', 'https://www.figma.com/pricing', 'linear.app'). Automatically normalizes URLs and subdomains to registrable root domains. Zero-Charge Protection: you are ONLY charged ($0.008) when valid DNS records exist.",
+      "editor": "stringList",
+      "prefill": [
+        "stripe.com",
+        "figma.com",
+        "linear.app"
+      ],
+      "default": [
+        "stripe.com",
+        "figma.com",
+        "linear.app"
+      ]
+    },
+    "probeSubdomains": {
+      "title": "Probe Trust Center & Status Subdomains (CNAME/DNS)",
+      "type": "boolean",
+      "description": "Concurrently query trust.<domain>, security.<domain>, compliance.<domain>, and status.<domain> via deterministic DNS CNAME/A resolution to detect Vanta, Drata, SafeBase, Secureframe, Whistic, Anecdotes, Atlassian Statuspage, Instatus, and BetterStack.",
+      "default": true
+    },
+    "probeHomepageHeaders": {
+      "title": "Probe Homepage Headers & First 64KB Static HTML",
+      "type": "boolean",
+      "description": "Perform a fast, lightweight HTTP GET (5000ms timeout, max 64KB body, 0-Browser) on https://<domain> plus security.txt / llms.txt checks to identify CDN/WAF (Cloudflare, CloudFront, Fastly, Vercel, Akamai) and frontend GTM/analytics tools (Segment, PostHog, Datadog, Intercom, HubSpot).",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of domains analyzed concurrently. Pure async DNS + lightweight HTTP handles 10-25 concurrent domains effortlessly.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    }
+  },
+  "required": ["domains"]
+}

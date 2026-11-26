@@ -1,0 +1,28 @@
+name: Daily DNS & Tech-Stack Canary Health Check
+
+on:
+  schedule:
+    # Run every day at 06:15 UTC to verify DNS & lightweight header fingerprints remain 100% healthy
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  canary-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Real 10-Domain E2E & Zero-PII Canary Test
+        run: npm test

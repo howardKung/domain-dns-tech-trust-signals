@@ -1,0 +1,83 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "DNS, Email-Auth & Tech-Stack Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "emailProvider",
+          "hasEnterpriseEmailGateway",
+          "emailDeliverabilityRisk",
+          "emailSecurityScore",
+          "spfStrictness",
+          "dmarcPolicy",
+          "trustCenterPlatform",
+          "statusPagePlatform",
+          "cdnWaf",
+          "detectedTechStack",
+          "status",
+          "charged"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "emailProvider": {
+            "label": "Email Provider",
+            "format": "text"
+          },
+          "hasEnterpriseEmailGateway": {
+            "label": "Email Gateway (SEG)",
+            "format": "boolean"
+          },
+          "emailDeliverabilityRisk": {
+            "label": "Deliverability Risk",
+            "format": "text"
+          },
+          "emailSecurityScore": {
+            "label": "Email Auth Score",
+            "format": "number"
+          },
+          "spfStrictness": {
+            "label": "SPF Strictness",
+            "format": "text"
+          },
+          "dmarcPolicy": {
+            "label": "DMARC Policy",
+            "format": "text"
+          },
+          "trustCenterPlatform": {
+            "label": "Trust Center",
+            "format": "text"
+          },
+          "statusPagePlatform": {
+            "label": "Status Page",
+            "format": "text"
+          },
+          "cdnWaf": {
+            "label": "CDN / WAF",
+            "format": "array"
+          },
+          "detectedTechStack": {
+            "label": "Detected Tech Stack",
+            "format": "array"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "charged": {
+            "label": "Charged",
+            "format": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
