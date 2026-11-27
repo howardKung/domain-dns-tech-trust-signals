@@ -129,15 +129,15 @@ Combine all three **Zero-PII B2B Signal Actors** in a single Clay table or n8n a
 
 1. **Step 1 — Newly Funded Startups (`howardkung/sec-form-d-funding-signals`)**
    Pull verified US startups that just filed SEC Form D capital raises in the last 7–30 days (with pooled investment funds filtered out).
-2. **Step 2 — Active Hiring & Department Velocity (`howardkung/multi-ats-hiring-signals`)**
+2. **Step 2 — Active Hiring & Department Velocity (`howardkung/multi-ats-hiring-signals-api-zero-pii`)**
    Check which of those funded companies are actively expanding Engineering, Security, or Revenue teams across 8 major ATS platforms (Greenhouse, Lever, Ashby, Workable, etc.).
-3. **Step 3 — Infrastructure, Tech Stack & Cold-Email Pre-Check (`howardkung/domain-dns-tech-trust-signals`)** *(This Actor)*
+3. **Step 3 — Infrastructure, Tech Stack & Cold-Email Pre-Check (`howardkung/company-dns-email-auth-tech-stack-signals-zero-pii`)** *(This Actor)*
    Verify their exact paid SaaS stack (Salesforce vs HubSpot, Vanta vs SafeBase, OpenAI vs Anthropic Enterprise) and filter out `Proofpoint`/`Mimecast` spam-trap gateways before routing to Instantly / Smartlead!
 
 ### Quick API Call (cURL / n8n HTTP Request Node)
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/howardkung~domain-dns-tech-trust-signals/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/howardkung~company-dns-email-auth-tech-stack-signals-zero-pii/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "domains": ["stripe.com", "figma.com", "linear.app"],
@@ -167,11 +167,11 @@ Screen cold-email prospects for Proofpoint/Mimecast spam traps and verify SaaS t
 
 | Signal Engine | Best Used For | Apify Store | Ready n8n JSON |
 | :--- | :--- | :--- | :--- |
-| **DNS, Email-Auth & Tech Stack** *(This Actor)* | MX/SPF/DMARC cold-email safety, Proofpoint/Mimecast & 85+ DNS tools | [Apify](https://apify.com/howardkung/domain-dns-tech-trust-signals) | [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) |
-| **Multi-ATS Hiring Signals** | Open roles, 30d velocity & GTM buying signals across 8 ATS APIs | [Apify](https://apify.com/howardkung/multi-ats-hiring-signals) | [GitHub](https://github.com/howardKung/multi-ats-hiring-signals/blob/main/examples/n8n-workflow.json) |
+| **DNS, Email-Auth & Tech Stack** *(This Actor)* | MX/SPF/DMARC cold-email safety, Proofpoint/Mimecast & 85+ DNS tools | [Apify](https://apify.com/howardkung/company-dns-email-auth-tech-stack-signals-zero-pii) | [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) |
+| **Multi-ATS Hiring Signals** | Open roles, 30d velocity & GTM buying signals across 8 ATS APIs | [Apify](https://apify.com/howardkung/multi-ats-hiring-signals-api-zero-pii) | [GitHub](https://github.com/howardKung/multi-ats-hiring-signals/blob/main/examples/n8n-workflow.json) |
 | **US Startup Funding (SEC Form D)** | Newly funded US operating startups (pooled funds filtered out) | [Apify](https://apify.com/howardkung/sec-form-d-funding-signals) | [GitHub](https://github.com/howardKung/sec-form-d-funding-signals/blob/main/examples/n8n-workflow.json) |
 | **Shopify & WooCommerce Store Intel** | DTC platform, 30+ paid apps (Klaviyo, Recharge, Yotpo) & pricing | [Apify](https://apify.com/howardKung/ecommerce-store-app-intel) | [GitHub](https://github.com/howardKung/ecommerce-store-app-intel/blob/main/examples/n8n-workflow.json) |
-| **SEC Form 4 Insider Cluster Buys** | Open-market C-suite stock purchases (`Code P` only) & cluster alerts | [Apify](https://apify.com/howardkung/sec-form4-insider-cluster-buys) | [GitHub](https://github.com/howardKung/sec-form4-insider-cluster-buys/blob/main/examples/n8n-workflow.json) |
+| **SEC Form 4 Insider Cluster Buys** | Open-market C-suite stock purchases (`Code P` only) & cluster alerts | [Apify](https://apify.com/howardkung/sec-form4-insider-cluster-buys-api-zero-pii) | [GitHub](https://github.com/howardKung/sec-form4-insider-cluster-buys/blob/main/examples/n8n-workflow.json) |
 
 ---
 

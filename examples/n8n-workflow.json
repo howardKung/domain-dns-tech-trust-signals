@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## DNS, Cold-Email Safety & Tech-Stack Automation\n\nVerify MX/SPF/DMARC deliverability, detect Proofpoint/Mimecast spam-trap gateways, extract 85+ DNS TXT SaaS tools, and discover Vanta/Drata/SafeBase Trust Centers at **$0.008/domain** with **Zero-Charge Protection**.\n\n**Setup (2 Minutes):**\n1. Set environment variable `APIFY_API_TOKEN`\n2. Set `SLACK_WEBHOOK_URL` and/or Google Sheets credential\n3. Feed prospect domains into the HTTP Request JSON body\n\nActor page: https://apify.com/howardkung/domain-dns-tech-trust-signals",
+        "content": "## DNS, Cold-Email Safety & Tech-Stack Automation\n\nVerify MX/SPF/DMARC deliverability, detect Proofpoint/Mimecast spam-trap gateways, extract 85+ DNS TXT SaaS tools, and discover Vanta/Drata/SafeBase Trust Centers at **$0.008/domain** with **Zero-Charge Protection**.\n\n**Setup (2 Minutes):**\n1. Set environment variable `APIFY_API_TOKEN`\n2. Set `SLACK_WEBHOOK_URL` and/or Google Sheets credential\n3. Feed prospect domains into the HTTP Request JSON body\n\nActor page: https://apify.com/howardkung/company-dns-email-auth-tech-stack-signals-zero-pii",
         "height": 280,
         "width": 440,
         "color": 5
@@ -41,7 +41,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://api.apify.com/v2/acts/howardkung~domain-dns-tech-trust-signals/run-sync-get-dataset-items?token={{ $env.APIFY_API_TOKEN }}",
+        "url": "=https://api.apify.com/v2/acts/howardkung~company-dns-email-auth-tech-stack-signals-zero-pii/run-sync-get-dataset-items?token={{ $env.APIFY_API_TOKEN }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
