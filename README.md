@@ -152,3 +152,24 @@ curl -X POST "https://api.apify.com/v2/acts/howardkung~domain-dns-tech-trust-sig
 
 - **Event**: `domain-signal-extracted` — **$0.008 per resolved domain** (`$8.00 per 1,000 domains`).
 - **Zero-Charge Guarantee**: `NXDOMAIN`, unresolvable, or invalid domains cost **$0.00**.
+
+---
+
+## ⚡ Ready-to-Import n8n Automation Workflow
+
+Screen cold-email prospects for Proofpoint/Mimecast spam traps and verify SaaS tech stacks automatically:
+
+1. Download or copy [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) from this repository.
+2. In **n8n**, click **Workflows → Import from File** (or paste the JSON directly onto the canvas).
+3. Set your environment variable `APIFY_API_TOKEN` (plus `SLACK_WEBHOOK_URL` or Google Sheets credential) and run!
+
+### 🔗 Complete `howardkung` Zero-PII Signal Suite (Cross-Actor Matrix)
+
+| Signal Engine | Best Used For | Apify Store | Ready n8n JSON |
+| :--- | :--- | :--- | :--- |
+| **DNS, Email-Auth & Tech Stack** *(This Actor)* | MX/SPF/DMARC cold-email safety, Proofpoint/Mimecast & 85+ DNS tools | [Apify](https://apify.com/howardkung/domain-dns-tech-trust-signals) | [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) |
+| **Multi-ATS Hiring Signals** | Open roles, 30d velocity & GTM buying signals across 8 ATS APIs | [Apify](https://apify.com/howardkung/multi-ats-hiring-signals) | [GitHub](https://github.com/howardKung/multi-ats-hiring-signals/blob/main/examples/n8n-workflow.json) |
+| **US Startup Funding (SEC Form D)** | Newly funded US operating startups (pooled funds filtered out) | [Apify](https://apify.com/howardkung/sec-form-d-funding-signals) | [GitHub](https://github.com/howardKung/sec-form-d-funding-signals/blob/main/examples/n8n-workflow.json) |
+| **Shopify & WooCommerce Store Intel** | DTC platform, 30+ paid apps (Klaviyo, Recharge, Yotpo) & pricing | [Apify](https://apify.com/howardKung/ecommerce-store-app-intel) | [GitHub](https://github.com/howardKung/ecommerce-store-app-intel/blob/main/examples/n8n-workflow.json) |
+| **SEC Form 4 Insider Cluster Buys** | Open-market C-suite stock purchases (`Code P` only) & cluster alerts | [Apify](https://apify.com/howardkung/sec-form4-insider-cluster-buys) | [GitHub](https://github.com/howardKung/sec-form4-insider-cluster-buys/blob/main/examples/n8n-workflow.json) |
+

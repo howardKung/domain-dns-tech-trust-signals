@@ -1,0 +1,253 @@
+{
+  "name": "Company DNS, Email-Auth & Tech-Stack Signals -> Slack / Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## DNS, Cold-Email Safety & Tech-Stack Automation\n\nVerify MX/SPF/DMARC deliverability, detect Proofpoint/Mimecast spam-trap gateways, extract 85+ DNS TXT SaaS tools, and discover Vanta/Drata/SafeBase Trust Centers at **$0.008/domain** with **Zero-Charge Protection**.\n\n**Setup (2 Minutes):**\n1. Set environment variable `APIFY_API_TOKEN`\n2. Set `SLACK_WEBHOOK_URL` and/or Google Sheets credential\n3. Feed prospect domains into the HTTP Request JSON body\n\nActor page: https://apify.com/howardkung/domain-dns-tech-trust-signals",
+        "height": 280,
+        "width": 440,
+        "color": 5
+      },
+      "id": "note-dns-guide",
+      "name": "Workflow Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "trigger-dns-daily",
+      "name": "Schedule: Daily Domain Audit",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        140,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/howardkung~domain-dns-tech-trust-signals/run-sync-get-dataset-items?token={{ $env.APIFY_API_TOKEN }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\n    \"stripe.com\",\n    \"figma.com\",\n    \"linear.app\",\n    \"openai.com\",\n    \"anthropic.com\"\n  ],\n  \"probeSubdomains\": true,\n  \"probeHomepageHeaders\": true,\n  \"concurrency\": 10\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-run-dns-actor",
+      "name": "Apify: DNS & Tech-Stack Signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-dns-ok",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-dns-cold-safe",
+              "leftValue": "={{ $json.buyingSignals?.coldEmailSafeNoSegGateway }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-dns-safe-prospect",
+      "name": "IF: Cold-Email Safe & High Signal",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL || 'https://hooks.slack.com/services/REPLACE/ME/WEBHOOK' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \":shield: *Cold-Email Safe & Tech-Verified Lead:* \" + $json.domain + \"\\n• Email: \" + $json.emailProvider + \" (Auth Score: \" + $json.emailSecurityScore + \"/100)\\n• Trust Center: \" + ($json.trustCenterPlatform || 'None') + \"\\n• Verified SaaS Stack (\" + $json.detectedTechStackCount + \"): \" + ($json.detectedTechStack || []).slice(0, 8).join(', ')\n}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 10000
+        }
+      },
+      "id": "slack-notify-dns",
+      "name": "Notify Slack: Safe GTM Domain",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "DomainSignals"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "emailProvider": "={{ $json.emailProvider }}",
+            "emailSecurityScore": "={{ $json.emailSecurityScore }}",
+            "trustCenterPlatform": "={{ $json.trustCenterPlatform }}",
+            "detectedTechStackCount": "={{ $json.detectedTechStackCount }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-log-dns",
+      "name": "Google Sheets: Log Verified Domains",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        940,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "noop-dns-skip",
+      "name": "Hold / Route SEG-Protected Domain",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        940,
+        360
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule: Daily Domain Audit": {
+      "main": [
+        [
+          {
+            "node": "Apify: DNS & Tech-Stack Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: DNS & Tech-Stack Signals": {
+      "main": [
+        [
+          {
+            "node": "IF: Cold-Email Safe & High Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF: Cold-Email Safe & High Signal": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack: Safe GTM Domain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets: Log Verified Domains",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold / Route SEG-Protected Domain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Apify"
+    },
+    {
+      "name": "Cold Email"
+    },
+    {
+      "name": "Tech Stack"
+    }
+  ]
+}
